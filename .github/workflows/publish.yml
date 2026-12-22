@@ -64,7 +64,7 @@ jobs:
       - name: Upload publish plan
         id: publish-plan
         if: steps.select-mode.outputs.mode == 'publish'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           path: ${{ runner.temp }}/publish-plan.json
           archive: false
@@ -85,7 +85,7 @@ jobs:
 
       - name: Create or update release pull request
         # https://github.com/changesets/action
-        uses: changesets/action/version@22ccf9aa43179fe9e27dc62e575971d28cce197c # v2.0.0
+        uses: changesets/action/version@v2.0.0
         with:
           script: pnpm run version
 
@@ -110,7 +110,7 @@ jobs:
       - name: Pack
         id: pack
         # https://github.com/changesets/action
-        uses: changesets/action/pack@22ccf9aa43179fe9e27dc62e575971d28cce197c # v2.0.0
+        uses: changesets/action/pack@v2.0.0
         with:
           publish-plan-artifact-id: ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
 
@@ -131,7 +131,7 @@ jobs:
       - name: Publish to npm
         id: publish
         # https://github.com/changesets/action
-        uses: changesets/action/publish@22ccf9aa43179fe9e27dc62e575971d28cce197c # v2.0.0
+        uses: changesets/action/publish@v2.0.0
         with:
           pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
           push-git-tags: ${{ github.event_name != 'workflow_dispatch' }}

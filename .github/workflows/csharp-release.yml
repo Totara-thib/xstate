@@ -39,6 +39,7 @@ jobs:
         with:
           ref: ${{ inputs.sha || github.ref_name }}
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v4

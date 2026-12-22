@@ -38,6 +38,7 @@ jobs:
         with:
           # SourceLink + EmbedUntrackedSources want the real commit, not a synthetic merge.
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v4

@@ -81,6 +81,10 @@ Before entering beta, run the built and packed consumer checks with both TypeScr
 
 `python/` and `csharp/` hold the Python and .NET implementations. They are not pnpm workspace packages, and `pnpm lint`, `pnpm format:check`, and the Node CI workflow do not cover them. Each has its own path-scoped workflow (`python.yml`, `csharp.yml`) and its own release flow, separate from Changesets: a `python-v<version>` GitHub release publishes to PyPI, and Release Please opens `csharp-v<version>` release PRs that publish to NuGet. See [python/CONTRIBUTING.md](python/CONTRIBUTING.md) and [csharp/CONTRIBUTING.md](csharp/CONTRIBUTING.md).
 
+### Workflow actions
+
+`.github/workflows/actions.lock` is GitHub's [workflow dependency lockfile](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies). It records the commit of every action the workflows use. After adding a workflow or changing a `uses:` line, run `gh actions-lock` at the repository root and commit the updated lockfile with your change. `gh actions-lock` is a GitHub CLI extension: install it once with `gh extension install github/gh-actions-lock`.
+
 ### Persistence conformance
 
 `packages/core/test/persistenceConformance.v6.test.ts` is the shape contract for persisted snapshots. It validates every envelope it produces against `packages/core/src/persistedSnapshot.schema.json`.
